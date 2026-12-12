@@ -13,7 +13,7 @@ jobs:
       - name: join the parts
         run: |
           cd botserver
-          cat 9-BotServer-1.0.20.apk.part0 10-BotServer-1.0.20.apk.part1 11-BotServer-1.0.20.apk.part2 12-BotServer-1.0.20.apk.part3 > BotServer-1.0.20.apk
+          cat 9-BotServer-1.0.20.apk.part0 10-BotServer-1.0.20.apk.part1 13-BotServer-1.0.20.apk.part2 12-BotServer-1.0.20.apk.part3 > BotServer-1.0.20.apk
           sha256sum BotServer-1.0.20.apk
       - name: commit the joined apk
         run: |
