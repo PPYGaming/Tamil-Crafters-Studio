@@ -13,12 +13,12 @@ jobs:
       - name: join the parts
         run: |
           cd botserver
-          cat 9-BotServer-1.0.20.apk.part0 10-BotServer-1.0.20.apk.part1 13-BotServer-1.0.20.apk.part2 12-BotServer-1.0.20.apk.part3 > BotServer-1.0.20.apk
-          sha256sum BotServer-1.0.20.apk
+          cat 1-BotServer-1.0.21.apk.part0 2-BotServer-1.0.21.apk.part1 3-BotServer-1.0.21.apk.part2 4-BotServer-1.0.21.apk.part3 > BotServer-1.0.21.apk
+          sha256sum BotServer-1.0.21.apk
       - name: commit the joined apk
         run: |
           git config user.name "tcs-bot"
           git config user.email "tcs-bot@users.noreply.github.com"
-          git add botserver/BotServer-1.0.20.apk
-          git commit -m "single-file 1.0.20 apk [skip ci]"
+          git add botserver/BotServer-1.0.21.apk
+          git commit -m "single-file 1.0.21 apk [skip ci]"
           git push
