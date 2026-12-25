@@ -38,7 +38,7 @@ h1 span{color:var(--pink)}
 section{margin-top:64px}
 .section-title{font-size:clamp(30px,4vw,44px);margin-bottom:12px}
 .section-sub{color:var(--muted);line-height:1.6;max-width:720px;margin-bottom:26px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:clamp(14px,2.5vw,22px)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.5vw,22px)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
 .icon{font-size:30px;margin-bottom:14px}
 .card h3{font-size:20px;margin-bottom:9px}
@@ -50,6 +50,7 @@ section{margin-top:64px}
 footer{text-align:center;color:var(--muted);margin-top:44px;font-size:14px}
 footer a{color:#fff}
 @media(max-width:860px){.hero{grid-template-columns:1fr}nav{margin-bottom:36px}.panel{max-width:560px;width:100%;margin:0 auto}}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.grid{grid-template-columns:1fr}.btn{width:100%}.wrap{padding:20px 16px 44px}}
 </style>
 </head>
