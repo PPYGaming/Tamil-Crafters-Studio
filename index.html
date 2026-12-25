@@ -56,7 +56,7 @@ h1{font-size:clamp(36px,7vw,60px);margin-top:18px;letter-spacing:-.6px;text-shad
 .chip b{color:#fff}
 @media(max-width:600px){.hero{padding:40px 0 18px}.logo{width:104px;height:104px}.sub{font-size:15.5px}}
 /* sections */
-section{padding:26px 0 10px}
+section{padding:26px 0 10px;scroll-margin-top:150px}
 h2{font-size:13px;letter-spacing:2.5px;color:#d6c6b0;margin:0 4px 6px;font-weight:600;text-transform:uppercase}
 .big{font-size:clamp(26px,4vw,36px);font-weight:800;letter-spacing:-.4px;text-shadow:0 2px 12px rgba(0,0,0,.7);margin:0 4px 6px}
 .lead{color:#cdd1db;font-size:15.5px;margin:0 4px;max-width:720px;text-shadow:0 1px 6px rgba(0,0,0,.55)}
@@ -116,7 +116,7 @@ footer{text-align:center;color:#9aa0b0;font-size:13px;padding:44px 0 36px;positi
 <a class="brand" href="#top"><img src="tc-logo.webp" alt="TamilCrafters Studio logo"><span>TamilCrafters<span class="st"> Studio</span></span></a>
 <div class="nav-links"><a href="#tools">Tools</a><a href="#projects">Projects</a><a href="#find">Find us</a></div>
 </div></nav>
-<button id="season" type="button" aria-label="Season"><svg class="i-snow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M4.2 7l15.6 10M19.8 7 4.2 17M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/></svg><svg class="i-leaf" width="22" height="22" viewBox="0 0 24 24" fill="#f08a24" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2c5 3 8 7 6 12-1 3-4 5-6 8-2-3-5-5-6-8-2-5 1-9 6-12z"/><path d="M12 8v13" fill="none"/></svg></button>
+<button id="season" type="button" aria-label="Change season" title="Change season"><svg class="i-snow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M4.2 7l15.6 10M19.8 7 4.2 17M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/></svg><svg class="i-leaf" width="22" height="22" viewBox="0 0 24 24" fill="#f08a24" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2c5 3 8 7 6 12-1 3-4 5-6 8-2-3-5-5-6-8-2-5 1-9 6-12z"/><path d="M12 8v13" fill="none"/></svg></button>
 <header class="hero wrap" id="top">
 <div><picture><source srcset="tc-logo.webp" type="image/webp"><img class="logo" src="tc-logo.png" alt="TamilCrafters Studio logo" fetchpriority="high"></picture></div>
 <h1>TamilCrafters Studio</h1>
@@ -157,7 +157,7 @@ footer{text-align:center;color:#9aa0b0;font-size:13px;padding:44px 0 36px;positi
 var fill=document.getElementById('fill'),p=0,L=document.getElementById('loader');
 var t=setInterval(function(){p=Math.min(92,p+Math.random()*16);fill.style.width=p+'%'},160);
 function done(){if(L.classList.contains('hide'))return;clearInterval(t);fill.style.width='100%';L.classList.add('hide');document.body.classList.add('ready');setTimeout(function(){L.remove()},700)}
-addEventListener('load',function(){setTimeout(done,350)});setTimeout(done,3500);
+addEventListener('load',function(){setTimeout(done,150)});setTimeout(done,1800);
 </script>
 <script src="fx.js" defer></script>
 <script src="motion.js" defer></script>
