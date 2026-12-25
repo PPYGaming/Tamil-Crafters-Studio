@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Airi Bot - Minecraft Discord Bot by TamilCrafters Studio</title>
+<meta name="description" content="Airi is a Discord bot for Minecraft communities: welcome messages, invite tracking, YouTube and CurseForge alerts, addon search and custom commands.">
+<link rel="icon" href="../airi.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0a0d16;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--text:#fff;--muted:#b9bfcd;--pink:#ff5c8d;--discord:#5865f2;--gold:#ffd54a}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(900px 500px at 20% -10%,rgba(255,92,141,.35),transparent 60%),radial-gradient(900px 500px at 90% 0,rgba(88,101,242,.35),transparent 60%),var(--bg);color:var(--text);min-height:100vh}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(20px,4vw,36px) clamp(16px,4vw,32px) 56px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:54px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--text);text-decoration:none;font-weight:800}
+.brand img{width:44px;height:44px;border-radius:12px;object-fit:cover;background:rgba(255,236,215,.55)}
+.home{color:var(--muted);text-decoration:none;font-weight:700}
+.home:hover{color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:clamp(24px,5vw,52px);align-items:center}
+.eyebrow{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:999px;color:var(--gold);font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.05)}
+h1{font-size:clamp(42px,7vw,76px);line-height:.98;margin:18px 0}
+h1 span{color:var(--pink)}
+.lead{color:var(--muted);font-size:clamp(17px,2.4vw,21px);line-height:1.6;max-width:640px}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 22px;border-radius:16px;text-decoration:none;font-weight:900;color:#fff;border:1px solid var(--line);transition:transform .2s,filter .2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.btn.invite{background:var(--discord)}
+.btn.dashboard{background:linear-gradient(135deg,var(--pink),#ff8a5c)}
+.note{color:var(--muted);margin-top:16px;font-size:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:26px;backdrop-filter:blur(16px);box-shadow:0 24px 70px rgba(0,0,0,.35)}
+.panel img{width:150px;height:150px;object-fit:contain;display:block;margin:0 auto 18px;background:rgba(255,236,215,.55);border-radius:32px;padding:12px}
+.panel h2{text-align:center;font-size:28px;margin-bottom:10px}
+.panel p{text-align:center;color:var(--muted);line-height:1.6}
+.steps{display:grid;gap:12px;margin-top:22px}
+.step{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:16px;padding:14px}
+.num{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--pink);font-weight:900}
+.step b{display:block;margin-bottom:3px}.step span{color:var(--muted);font-size:14px;line-height:1.45}
+section{margin-top:64px}
+.section-title{font-size:clamp(30px,4vw,44px);margin-bottom:12px}
+.section-sub{color:var(--muted);line-height:1.6;max-width:720px;margin-bottom:26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:clamp(14px,2.5vw,22px)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
+.icon{font-size:30px;margin-bottom:14px}
+.card h3{font-size:20px;margin-bottom:9px}
+.card p{color:var(--muted);line-height:1.6}
+.cta{margin-top:64px;text-align:center;background:linear-gradient(135deg,rgba(88,101,242,.28),rgba(255,92,141,.28));border:1px solid var(--line);border-radius:28px;padding:38px 24px}
+.cta h2{font-size:clamp(30px,4vw,44px);margin-bottom:12px}
+.cta p{color:var(--muted);line-height:1.6;margin-bottom:24px}
+.cta .actions{justify-content:center;margin-top:0}
+footer{text-align:center;color:var(--muted);margin-top:44px;font-size:14px}
+footer a{color:#fff}
+@media(max-width:860px){.hero{grid-template-columns:1fr}nav{margin-bottom:36px}.panel{max-width:560px;width:100%;margin:0 auto}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.btn{width:100%}.wrap{padding:20px 16px 44px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="brand" href="../"><img src="../airi.png" alt="Airi Bot">Airi Bot</a>
+    <a class="home" href="../">← TamilCrafters Studio</a>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <span class="eyebrow">Minecraft Discord Bot</span>
+      <h1>Meet <span>Airi</span>, your server helper.</h1>
+      <p class="lead">Welcome new members, track invites, post YouTube and CurseForge alerts, search Minecraft addons, and create custom commands — all from one simple dashboard.</p>
+      <div class="actions">
+        <a class="btn invite" href="https://discord.com/oauth2/authorize?client_id=1348514734110150657&amp;permissions=248864&amp;integration_type=0&amp;scope=bot" target="_blank" rel="noopener noreferrer">Add Airi to Discord</a>
+        <a class="btn dashboard" href="https://airi.tamilcraftersstudio.in/" target="_blank" rel="noopener noreferrer">Open Dashboard</a>
+      </div>
+      <p class="note">Add Airi first, then open the dashboard and choose your server.</p>
+    </div>
+
+    <div class="panel">
+      <img src="../airi.png" alt="Airi Bot artwork">
+      <h2>Start in 3 steps</h2>
+      <p>No complicated setup. Airi is made for Minecraft community servers.</p>
+      <div class="steps">
+        <div class="step"><span class="num">1</span><div><b>Add Airi</b><span>Choose your Discord server and approve the bot.</span></div></div>
+        <div class="step"><span class="num">2</span><div><b>Open the dashboard</b><span>Pick the server where Airi was added.</span></div></div>
+        <div class="step"><span class="num">3</span><div><b>Make it yours</b><span>Set messages, alerts, channels and custom commands.</span></div></div>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <h2 class="section-title">What Airi can do</h2>
+    <p class="section-sub">Useful tools for growing Minecraft servers, without making your staff learn a complicated bot.</p>
+    <div class="grid">
+      <article class="card"><div class="icon">👋</div><h3>Welcome &amp; goodbye</h3><p>Greet new members and post goodbye messages in channels you choose, with your own text and image.</p></article>
+      <article class="card"><div class="icon">🔗</div><h3>Invite tracker</h3><p>See how members joined and who invited them, with detailed logs for your staff.</p></article>
+      <article class="card"><div class="icon">▶️</div><h3>YouTube alerts</h3><p>Post in Discord when a YouTube channel you follow uploads a new video.</p></article>
+      <article class="card"><div class="icon">🧩</div><h3>CurseForge alerts</h3><p>Announce new Minecraft addons and file updates from CurseForge authors.</p></article>
+      <article class="card"><div class="icon">🔎</div><h3>Addon search</h3><p>Let members use the /addon command in channels you choose to search Minecraft Bedrock addons.</p></article>
+      <article class="card"><div class="icon">💬</div><h3>Custom commands</h3><p>Create keyword auto-replies, so Airi answers common questions for you.</p></article>
+    </div>
+  </section>
+
+  <div class="cta">
+    <h2>Ready to add Airi?</h2>
+    <p>Add the bot to your server, then use the dashboard to set everything up.</p>
+    <div class="actions">
+      <a class="btn invite" href="https://discord.com/oauth2/authorize?client_id=1348514734110150657&amp;permissions=248864&amp;integration_type=0&amp;scope=bot" target="_blank" rel="noopener noreferrer">Add Airi to Discord</a>
+      <a class="btn dashboard" href="https://airi.tamilcraftersstudio.in/" target="_blank" rel="noopener noreferrer">Open Dashboard</a>
+    </div>
+  </div>
+
+  <footer>Made by <a href="../">TamilCrafters Studio</a> · Airi is not affiliated with Discord, Mojang or Microsoft.</footer>
+</div>
+</body>
+</html>
